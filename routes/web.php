@@ -7,9 +7,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home');
 });
-Route::get('/listerEmployes', [ VisiteurController::class, 'listEmployes']);
-
-Route::get('/ajouterEmploye',[ VisiteurController::class, 'addEmploye']);
 
 Route::get('/connecter', [ VisiteurController::class, 'login']);
 
@@ -21,7 +18,7 @@ Route::get('/listerFrais', [ FraisController::class, 'listFrais']);
 
 Route::get('/ajouterFrais',[ FraisController::class, 'addFrais']);
 
-Route::get('/editerFrais/{$id}',[ FraisController::class, 'editFrais']);
+Route::get('/editerFrais/{id}',[ FraisController::class, 'editFrais']);
 
 Route::post('/validerFrais',[ FraisController::class, 'validFrais']);
 

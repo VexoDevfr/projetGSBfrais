@@ -4,7 +4,7 @@
     <h1>Ajout Fiche de frais</h1>
     <form method="POST" action="{{ url('/validerFrais') }}">
         {{ csrf_field() }}
-
+        <input type="hidden" name="id" value="{{ $frais->id_frais }}">
         <h1>@if($frais->id_frais) Modification @else Ajout @endif Fiche de frais</h1>
         <div class="col-md-12 card card-body bg-light">
             <div class="form-group">
@@ -16,7 +16,7 @@
             <div class="form-group">
                 <label class="col-md-3">Montant saisi</label>
                 <div class="col-md-6">
-                    <input type="number" name="total" class="form-control " min="0" step="0.01" value="" disabled>
+                    <input type="number" name="total" class="form-control " min="0" step="0.01" value="" @if(!$frais->id_frais) disabled @endif>
                 </div>
                 <div class="col-md-12 col-md-offset-3">
                     <a href="" class="btn btn-info disabled">Frais hors forfait</a>
@@ -36,9 +36,14 @@
                 </div>
             </div>
             <div class="form-group">
-                <label class="col-md-3">Etat</label>
+                <label class="col-md-3">Catégorie d'état :</label>
                 <div class="col-md-6">
-                    <input type="number" name="etat" class="form-control" min="1" max="4" value="{{ $frais->id_etat }}" required>
+                    <select name="etat" id="choixetat">
+                        <option value="" disabled>-- Sélectionnez --</option>
+                        @foreach($etats as $et)
+                            <option value="{{ $et->id_etat }}" @if($et->id_etat==$frais->id_etat) selected @endif>{{ $et->lib_etat}}</option>
+                        @endforeach
+                    </select>
                 </div>
             </div>
             <hr>

@@ -21,7 +21,7 @@
                 <td>{{$fr->nbjustificatifs}}</td>
                 <td>{{$fr->montantvalide}}</td>
                 <td>{{$fr->id_etat}}</td>
-                <td><a href="{{ url('/editerFrais/'.$fr->numFr) }}">Afficher</a></td>
+                <td><a href="{{ url('/editerFrais/'.$fr->id_frais) }}">Afficher</a></td>
             </tr>
         @endforeach
     </table>
