@@ -48,6 +48,12 @@
             </div>
             <hr>
             <div class="form-group">
+                <label class="col-md-3">Titre</label>
+                <div class="col-md-6">
+                    <input type="text" name="titre" class="form-control" value="{{ $frais->titre }}">
+                </div>
+            </div>
+            <div class="form-group">
                 <div class="col-md-12 col-md-offset-3">
                     <button type="submit" class="btn btn-primary">
                         Valider
@@ -56,6 +62,11 @@
                             onclick="if (confirm('Annuler la saisie ?')) window.location='{{ url('/') }}' ">
                         Annuler
                     </button>
+                    <a href="{{ url('/supprimerFrais/'.$frais->id_frais) }}"
+                       id="suppr" class="btn btn-danger"
+                       onclick="return confirm('Supprimer cette fiche de frais ?')" @if(!$frais->id_frais) hidden @endif>
+                        Supprimer
+                    </a>
                 </div>
             </div>
 

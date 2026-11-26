@@ -8,6 +8,8 @@
         <thead>
         <tr>
             <th>Mois</th>
+            <th>Titre</th>
+            <th>Modification</th>
             <th>Montant saisi</th>
             <th>Nb justificatifs</th>
             <th>Montant validé</th>
@@ -17,10 +19,12 @@
         @foreach($frais as $fr)
             <tr>
                 <td>{{$fr->anneemois}}</td>
+                <td>{{$fr->titre}}</td>
+                <td>{{$fr->datemodification}}</td>
                 <td></td>
                 <td>{{$fr->nbjustificatifs}}</td>
                 <td>{{$fr->montantvalide}}</td>
-                <td>{{$fr->id_etat}}</td>
+                <td>{{$fr->lib_etat}}</td>
                 <td><a href="{{ url('/editerFrais/'.$fr->id_frais) }}">Afficher</a></td>
             </tr>
         @endforeach

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Etat;
 use App\Models\Frais;
 use App\Services\FraisService;
 use Exception;
@@ -27,8 +28,8 @@ class FraisController extends Controller
         try {
             $frais = new Frais();
             $frais->anneemois=date("Y-m");
-            $service = new FraisService();
-            $etats = $service->getListEtats();
+            $etats = [new Etat()];
+            $etats[0]->lib_etat="Création en cours";
             return view('formFrais', compact('frais', 'etats'));
         }  catch (Exception $exception) {
         return view('error', compact('exception'));
@@ -43,6 +44,7 @@ class FraisController extends Controller
             if ($id) {
                 $service = new FraisService();
                 $frais = $service->getFrais($id);
+                $frais->id_etat = $request->input('etat');
             } else {
                 $frais = new Frais();
             }
@@ -52,6 +54,7 @@ class FraisController extends Controller
             $frais->montantvalide = $request->input('valide');
             $frais->id_etat = $request->input('etat');
             $frais->datemodification = date('Y-m-d');
+            $frais->titre = $request->input('titre');
 
             $service = new FraisService();
             $service->saveFrais($frais);
@@ -72,6 +75,23 @@ class FraisController extends Controller
             return view('formFrais', compact('frais', 'etats'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
+        }
+    }
+
+    public function deleteFrais($id)
+    {
+        try {
+            $service= new FraisService();
+            $service->deleteFrais($id);
+            return redirect(url('listerFrais'));
+
+        } catch (Exception $exception) {
+            if($exception->getCode() == 23000){
+                Session::put('erreur', $exception->getUserMessage());
+                return redirect(url('/editerFrais/' . $id));
+            } else {
+                return view('error', compact('exception'));
+            }
         }
     }
 }

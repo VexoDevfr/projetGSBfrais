@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Services;
-use app\Exceptions\UserException;
+use App\Exceptions\UserException;
 use App\Models\Etat;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\Session;
@@ -11,7 +11,11 @@ class FraisService
 {
     public function getListFrais($id_visiteur)
     {
-        $liste = Frais::query()->where('id_visiteur', '=', $id_visiteur)->get();
+        $liste = Frais::query()
+            ->select('frais.*', 'etat.lib_etat')
+            ->join( 'etat', 'etat.id_etat', '=', 'frais.id_etat')
+            ->where('id_visiteur', '=', $id_visiteur)
+            ->get();
         return $liste;
     }
 
@@ -36,5 +40,24 @@ class FraisService
         }
         return $liste;
     }
-
+    public function deleteFrais($id)
+    {
+        try {
+            $frais = Frais::query()->find($id);
+            if ($frais) {
+                $frais->delete();
+            }
+        } catch (QueryException $exception) {
+            if ($exception->getCode() == 23000) {
+                $userMessage = "Impossible de supprimer une fiche avec des frais saisis";
+            } else {
+                $userMessage = "Erreur de suppression dans la base de données";
+            }
+            throw new UserException(
+                $userMessage,
+                $exception->getMessage(),
+                $exception->getCode()
+            );
+        }
+    }
 }

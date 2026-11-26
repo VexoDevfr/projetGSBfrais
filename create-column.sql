@@ -1,0 +1,2 @@
+ALTER TABLE frais
+ADD COLUMN titre CHAR(20);

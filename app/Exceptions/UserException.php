@@ -1,6 +1,6 @@
 <?php
 
-namespace app\Exceptions;
+namespace APP\Exceptions;
 use Exception;
 
 class UserException extends Exception{
