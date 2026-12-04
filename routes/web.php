@@ -22,6 +22,7 @@ Route::get('/editerFrais/{id}',[ FraisController::class, 'editFrais']);
 
 Route::post('/validerFrais',[ FraisController::class, 'validFrais']);
 
-Route::get('/supprimerFrais/{id}',[ FraisController::class, 'deleteFrais']);
+Route::get('/supprimerFrais/{id}',[ FraisController::class, 'removeFrais']);
 
+Route::get('/listerFraisHF/{id}', [ FraisHFController::class, 'listFraisHF']);
 

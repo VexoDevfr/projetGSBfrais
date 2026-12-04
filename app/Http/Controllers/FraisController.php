@@ -47,12 +47,12 @@ class FraisController extends Controller
                 $frais->id_etat = $request->input('etat');
             } else {
                 $frais = new Frais();
+                $frais->id_etat=2;
             }
             $frais->id_visiteur = session('id_visiteur');
             $frais->anneemois = $request->input('mois');
             $frais->nbjustificatifs = $request->input('nbjustif');
             $frais->montantvalide = $request->input('valide');
-            $frais->id_etat = $request->input('etat');
             $frais->datemodification = date('Y-m-d');
             $frais->titre = $request->input('titre');
 
@@ -72,19 +72,20 @@ class FraisController extends Controller
             $service = new FraisService();
             $frais = $service->getFrais($id);
             $etats = $service->getListEtats();
-            return view('formFrais', compact('frais', 'etats'));
+            $erreur = Session::get('erreur');
+            Session::remove('erreur');
+            return view('formFrais', compact('frais', 'etats', 'erreur'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
     }
 
-    public function deleteFrais($id)
+    public function removeFrais($id)
     {
         try {
             $service= new FraisService();
             $service->deleteFrais($id);
             return redirect(url('listerFrais'));
-
         } catch (Exception $exception) {
             if($exception->getCode() == 23000){
                 Session::put('erreur', $exception->getUserMessage());

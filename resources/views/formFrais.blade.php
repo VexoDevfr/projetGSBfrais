@@ -19,7 +19,7 @@
                     <input type="number" name="total" class="form-control " min="0" step="0.01" value="" @if(!$frais->id_frais) disabled @endif>
                 </div>
                 <div class="col-md-12 col-md-offset-3">
-                    <a href="" class="btn btn-info disabled">Frais hors forfait</a>
+                    <a href="{{ url('/listerFraisHF/'.$frais->id_frais)  }}" class="btn btn-info disabled">Frais hors forfait</a>
                     <a href="" class="btn btn-info disabled">Frais au forfait</a>
                 </div>
             </div>
