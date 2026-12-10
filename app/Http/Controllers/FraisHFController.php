@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Etat;
 use App\Models\FraisHF;
 use App\Services\FraisHFService;
 use App\Services\FraisService;
@@ -13,20 +12,21 @@ use Illuminate\Support\Facades\Session;
 
 class FraisHFController extends Controller
 {
-    public function listFraisHF($id_frais){
+    public function listFraisHF($id)
+    {
         try {
-            $id_visiteur=Session::get('id_visiteur');
             $service = new FraisService();
-            $frais = $service->getListfrais($id_visiteur);
-            $service = new FraisHFService();
-            $fraisHF = $service->getListfraisHF($id_frais);
-            return view('listFrais', compact('frais', 'fraisHF'));
+            $frais = $service->getFrais($id);
+            $serviceHF = new FraisHFService();
+            $listeHF = $serviceHF->getListFraisHF($id);
+            $totalHF = $serviceHF->getTotalHF($id);
+            return view('listFraisHF', compact('frais', 'listeHF', 'totalHF'));
         } catch (Exception $exception) {
             return view('error', compact('exception'));
         }
     }
 
-    public function addFrais()
+    public function addFraisHF()
     {
         try {
             $frais = new Frais();
@@ -40,7 +40,7 @@ class FraisHFController extends Controller
 
     }
 
-    public function validFrais(Request $request)
+    public function validFraisHF(Request $request)
     {
         try {
             $id = $request->input('id');
@@ -69,7 +69,7 @@ class FraisHFController extends Controller
 
     }
 
-    public function editFrais($id)
+    public function editFraisHF($id)
     {
         try {
             $service = new FraisService();
@@ -83,7 +83,7 @@ class FraisHFController extends Controller
         }
     }
 
-    public function removeFrais($id)
+    public function removeFraisHF($id)
     {
         try {
             $service= new FraisService();

@@ -4,6 +4,7 @@
     <div class="container">
         <h1>Liste des frais</h1>
     </div>
+    <h1>Liste des frais</h1>
     <table class="table table-bordered table-striped">
         <thead>
         <tr>
@@ -26,6 +27,7 @@
                 <td>{{$fr->montantvalide}}</td>
                 <td>{{$fr->lib_etat}}</td>
                 <td><a href="{{ url('/editerFrais/'.$fr->id_frais) }}">Afficher</a></td>
+
             </tr>
         @endforeach
     </table>
