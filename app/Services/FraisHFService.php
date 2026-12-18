@@ -16,35 +16,20 @@ class FraisHFService
             ->get();
         return $liste;
     }
-    public function saveFraisHF(Frais $frais)
+    public function saveFraisHF(FraisHF $fraisHF)
     {
-        $frais->save();
+        $fraisHF->save();
     }
 
-    public function getFraisHF($id)
+    public function getFraisHF($idHF)
     {
-        $frais = Frais::query()->find($id);
-        return $frais;
+        $fraisHF = FraisHF::query()->find($idHF);
+        return $fraisHF;
     }
-    public function deleteFraisHF($id)
+    public function deleteFraisHF($idHF)
     {
-        try {
-            $frais = Frais::query()->find($id);
-            if ($frais) {
-                $frais->delete();
-            }
-        } catch (QueryException $exception) {
-            if ($exception->getCode() == 23000) {
-                $userMessage = "Impossible de supprimer une fiche avec des frais saisis";
-            } else {
-                $userMessage = "Erreur de suppression dans la base de données";
-            }
-            throw new UserException(
-                $userMessage,
-                $exception->getMessage(),
-                $exception->getCode()
-            );
-        }
+        $fraisHF = FraisHF::query()->find($idHF);
+        $fraisHF->delete();
     }
     public function getTotalHF($id)
     {
